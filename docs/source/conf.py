@@ -59,7 +59,7 @@ nitpick_ignore = [
     ("py:class", "optional"),
 ]
 
-intersphinx_mapping = dict(
+intersphinx_mapping = dict(  # noqa: C408
     anndata=("https://anndata.readthedocs.io/en/stable/", None),
     matplotlib=("https://matplotlib.org/stable/", None),
     numpy=("https://numpy.org/doc/stable/", None),

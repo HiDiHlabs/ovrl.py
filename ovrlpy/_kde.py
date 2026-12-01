@@ -82,8 +82,8 @@ def kde_nd(
     """
     assert len(coordinates) >= 1
 
-    mins = tuple(int(floor(c.min())) for c in coordinates)
-    maxs = tuple(int(floor(c.max() + 1)) for c in coordinates)
+    mins = tuple(floor(c.min()) for c in coordinates)
+    maxs = tuple(floor(c.max() + 1) for c in coordinates)
     assert all(min >= 0 for min in mins)
 
     n = coordinates[0].shape[0]
@@ -262,7 +262,7 @@ def _sample_expression(
                 *size[2:],
             )
 
-            futures = set(
+            futures = {
                 executor.submit(
                     kde_and_sample,
                     *(df[c] for c in coord_columns),
@@ -273,7 +273,7 @@ def _sample_expression(
                     dtype=dtype,
                 )
                 for gene, df in patch_df.group_by(gene_column)
-            )
+            }
 
             # TODO: improve
             patches.append(

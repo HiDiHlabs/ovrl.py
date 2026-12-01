@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, MutableMapping
 from typing import Any
 
 import matplotlib.pyplot as plt
@@ -139,8 +139,11 @@ def _plot_embeddings(
     color: np.ndarray,
     celltype_centers: np.ndarray | None = None,
     celltypes: Iterable[str] | None = None,
-    scatter_kwargs: dict[str, Any] = {"alpha": 0.1, "marker": "."},
+    scatter_kwargs: MutableMapping[str, Any] | None = None,
 ):
+    if scatter_kwargs is None:
+        scatter_kwargs = {}
+
     ax.axis("off")
 
     alpha = scatter_kwargs.pop("alpha", 0.1)
@@ -441,7 +444,7 @@ def plot_region_of_interest(
     ax_tissue_whole.set_title("celltype map")
 
     # top view of ROI
-    roi_scatter_kwargs = dict(marker=".", alpha=0.8, s=1.5e5 / window_size**2)
+    roi_scatter_kwargs = {"marker": ".", "alpha": 0.8, "s": 1.5e5 / window_size**2}
 
     ax_roi_top = fig.add_subplot(gs[1, 0], label="top_map")
     roi_top = roi_transcripts.filter(pl.col("z") > pl.col("z_center"))
@@ -476,7 +479,7 @@ def plot_region_of_interest(
         _plot_scalebar(ax_roi_bottom, **scalebar)
 
     # side view of ROI
-    roi_side_scatter_kwargs = dict(s=10, alpha=0.5)
+    roi_side_scatter_kwargs = {"s": 10, "alpha": 0.5}
 
     sub_gs = gs[1, 2].subgridspec(2, 1)
 

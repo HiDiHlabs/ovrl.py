@@ -24,7 +24,7 @@ def _patches(
     x_key, y_key = coordinates
 
     if size is None:
-        size = (int(floor(df[x_key].max() + 1)), int(floor(df[y_key].max() + 1)))
+        size = (floor(df[x_key].max() + 1), floor(df[y_key].max() + 1))
 
     # ensure that patch_length is an upper-bound for the actual size
     patch_count_x = ceildiv(size[0], length)
