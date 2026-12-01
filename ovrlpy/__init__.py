@@ -26,17 +26,17 @@ del PackageNotFoundError, version
 
 
 __all__ = [
-    "io",
+    "SCALEBAR_PARAMS",
+    "UMAP_2D_PARAMS",
+    "UMAP_RGB_PARAMS",
     "Ovrlp",
+    "cell_integrity_from_masks",
+    "cell_integrity_from_transcripts",
+    "io",
     "plot_pseudocells",
     "plot_region_of_interest",
     "plot_signal_integrity",
     "plot_tissue",
     "plot_umap",
     "process_coordinates",
-    "cell_integrity_from_masks",
-    "cell_integrity_from_transcripts",
-    "SCALEBAR_PARAMS",
-    "UMAP_2D_PARAMS",
-    "UMAP_RGB_PARAMS",
 ]

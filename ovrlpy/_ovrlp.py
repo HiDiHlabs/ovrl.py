@@ -348,7 +348,7 @@ class Ovrlp:
 
         min_expression = self._expression_threshold(min_transcripts)
 
-        padding = int(ceil(_TRUNCATE * self.KDE_bandwidth))
+        padding = ceil(_TRUNCATE * self.KDE_bandwidth)
 
         gene2idx = {gene: i for i, gene in enumerate(self.genes)}
 
@@ -408,10 +408,10 @@ class Ovrlp:
                         gene_queue.put((gene2idx[gene], df.drop("gene")))
 
                 embedding_top, embedding_bottom = reduce(
-                    lambda x, y: (x[0] + y[0], x[1] + y[1]),  # type: ignore
-                    map(
-                        lambda x: x.result(),
-                        as_completed(
+                    lambda x, y: (x[0] + y[0], x[1] + y[1]),
+                    (
+                        x.result()
+                        for x in as_completed(
                             executor.submit(
                                 _calculate_embedding,
                                 gene_queue,
@@ -421,7 +421,7 @@ class Ovrlp:
                                 dtype=self.dtype,
                             )
                             for _ in range(self.n_workers)
-                        ),
+                        )
                     ),
                 )
 

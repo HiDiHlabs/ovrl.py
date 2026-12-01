@@ -38,10 +38,10 @@ import pandas as pd
 import ovrlpy
 
 # define ovrlpy analysis parameters
-n_components = 20 # number pf PCA components
+n_components = 20  # number pf PCA components
 
 # load the data
-coordinate_df = pd.read_csv('path/to/coordinate_file.csv')
+coordinate_df = pd.read_csv("path/to/coordinate_file.csv")
 coordinate_df.head()
 ```
 
